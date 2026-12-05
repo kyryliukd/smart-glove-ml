@@ -17,7 +17,7 @@ current_dir = Path.cwd()
 data_folder = current_dir.parent / "data" / "gesture_merged"
 gestures_merged = data_folder / "gestures_merged.json"
 test_gesture = data_folder / "excuse-me.json"
-test_stream = data_folder / "please_hello_excuse-me.json"
+test_stream = data_folder / "test_stream.json"
 
 connection: Optional[aio_pika.RobustConnection] = None
 channel: Optional[aio_pika.Channel] = None

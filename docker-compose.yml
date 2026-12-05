@@ -30,7 +30,7 @@ services:
       retries: 10
 
   minio-uploader:
-    image: dmytrokyryliuk/smartglove-minio-uploader:latest
+    image: smartglove-minio-uploader:local
     container_name: smartglove-minio-uploader
     depends_on:
       minio:

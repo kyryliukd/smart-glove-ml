@@ -170,20 +170,20 @@ class GestureService:
         model.model = tf.keras.models.Sequential([
             tf.keras.layers.Input(shape=(T, F)),
             tf.keras.layers.LSTM(32),
-            tf.keras.layers.Dropout(0.3),
-            tf.keras.layers.Dense(64, activation="relu"),
+            tf.keras.layers.Dropout(0.2),
+            tf.keras.layers.Dense(32, activation="relu"),
             tf.keras.layers.Dropout(0.2),
             tf.keras.layers.Dense(num_classes, activation="softmax"),
         ])
 
         model.model.compile(
-            optimizer="adam",
+            optimizer=tf.keras.optimizers.Adam(learning_rate=5e-4, clipnorm=1.0),
             loss="categorical_crossentropy",
             metrics=["accuracy"],
         )
         
         early_stopping = tf.keras.callbacks.EarlyStopping(
-            monitor="val_loss", patience=20, min_delta=1e-4, restore_best_weights=True
+            monitor="val_loss", patience=15, restore_best_weights=True
         )
 
         reduce_lr = tf.keras.callbacks.ReduceLROnPlateau(

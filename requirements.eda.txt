@@ -3,3 +3,4 @@ pandas==3.0.2
 matplotlib==3.10.9
 scikit_learn==1.8.0
 tensorflow==2.20.0
+keras-tuner==1.4.6

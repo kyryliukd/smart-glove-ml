@@ -81,10 +81,10 @@ class MinioStorage:
     async def save_division_model(self, model_id: str, model: DivisionService.Model):
         def _save_sync():
             with tempfile.TemporaryDirectory() as tmpdir:
-                has_start_model_path = os.path.join(tmpdir, "has_start_model.keras")
-                has_end_model_path = os.path.join(tmpdir, "has_end_model.keras")
-                start_norm_model_path = os.path.join(tmpdir, "start_norm_model.keras")
-                end_norm_model_path = os.path.join(tmpdir, "end_norm_model.keras")
+                has_start_model_path = os.path.join(tmpdir, "has_start.keras")
+                has_end_model_path = os.path.join(tmpdir, "has_end.keras")
+                start_norm_model_path = os.path.join(tmpdir, "start_norm.keras")
+                end_norm_model_path = os.path.join(tmpdir, "end_norm.keras")
                 scaler_path = os.path.join(tmpdir, "scaler.pkl")
                 thresholds_path = os.path.join(tmpdir, "thresholds.json")
 
@@ -99,19 +99,19 @@ class MinioStorage:
 
                 self.client.fput_object(
                     self.bucket_name, 
-                    f"division/{model_id}/has_start_model.keras", has_start_model_path
+                    f"division/{model_id}/has_start.keras", has_start_model_path
                 )
                 self.client.fput_object(
                     self.bucket_name, 
-                    f"division/{model_id}/has_end_model.keras", has_end_model_path
+                    f"division/{model_id}/has_end.keras", has_end_model_path
                 )
                 self.client.fput_object(
                     self.bucket_name, 
-                    f"division/{model_id}/start_norm_model.keras", start_norm_model_path
+                    f"division/{model_id}/start_norm.keras", start_norm_model_path
                 )
                 self.client.fput_object(
                     self.bucket_name, 
-                    f"division/{model_id}/end_norm_model.keras", end_norm_model_path
+                    f"division/{model_id}/end_norm.keras", end_norm_model_path
                 )
                 self.client.fput_object(
                     self.bucket_name, f"division/{model_id}/scaler.pkl", scaler_path
@@ -126,28 +126,28 @@ class MinioStorage:
     async def load_division_model(self, model_id: str) -> DivisionService.Model:
         def _load_sync():
             with tempfile.TemporaryDirectory() as tmpdir:
-                has_start_model_path = os.path.join(tmpdir, "has_start_model.keras")
-                has_end_model_path = os.path.join(tmpdir, "has_end_model.keras")
-                start_norm_model_path = os.path.join(tmpdir, "start_norm_model.keras")
-                end_norm_model_path = os.path.join(tmpdir, "end_norm_model.keras")
+                has_start_model_path = os.path.join(tmpdir, "has_start.keras")
+                has_end_model_path = os.path.join(tmpdir, "has_end.keras")
+                start_norm_model_path = os.path.join(tmpdir, "start_norm.keras")
+                end_norm_model_path = os.path.join(tmpdir, "end_norm.keras")
                 scaler_path = os.path.join(tmpdir, "scaler.pkl")
                 thresholds_path = os.path.join(tmpdir, "thresholds.json")
                 
                 self.client.fget_object(
                     self.bucket_name, 
-                    f"division/{model_id}/has_start_model.keras", has_start_model_path
+                    f"division/{model_id}/has_start.keras", has_start_model_path
                 )
                 self.client.fget_object(
                     self.bucket_name, 
-                    f"division/{model_id}/has_end_model.keras", has_end_model_path
+                    f"division/{model_id}/has_end.keras", has_end_model_path
                 )
                 self.client.fget_object(
                     self.bucket_name, 
-                    f"division/{model_id}/start_norm_model.keras", start_norm_model_path
+                    f"division/{model_id}/start_norm.keras", start_norm_model_path
                 )
                 self.client.fget_object(
                     self.bucket_name, 
-                    f"division/{model_id}/end_norm_model.keras", end_norm_model_path
+                    f"division/{model_id}/end_norm.keras", end_norm_model_path
                 )
                 self.client.fget_object(
                     self.bucket_name, f"division/{model_id}/scaler.pkl", scaler_path
